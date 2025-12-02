@@ -16,3 +16,7 @@ elif [ ! -d "$1" ]; then
 else
 	echo "the path to archive is $1"
 fi
+
+echo "creating an archive..."
+fname="$(date +"%Y%m%d_%H%M%S")"
+tar -czvf "/home/fedouser/gits/roadmap/log_achieve_tool/logs_archive_$fname.tar.gz" "$1"
