@@ -19,4 +19,14 @@ fi
 
 echo "creating an archive..."
 fname="$(date +"%Y%m%d_%H%M%S")"
-tar -czvf "/home/fedouser/gits/roadmap/log_achieve_tool/logs_archive_$fname.tar.gz" "$1"
+if  tar -czvf "./logs_archive_$fname.tar.gz" "$1"; then
+	echo "successfull archived"
+	exit 0
+else 
+	echo "there was a problem with arhiving"
+	echo "deleting unfully archive"
+	rm -f "./logs_archive_$fname.tar.gz"
+	echo "exiting the program with 1 error code" >&2
+	exit 1
+fi
+
